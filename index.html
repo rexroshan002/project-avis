@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rex Roshan | Systems Architect & Data Strategist</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.150.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.150.1/examples/jsm/",
+        "gsap": "https://unpkg.com/gsap@3.12.2/index.js",
+        "gsap/ScrollTrigger": "https://unpkg.com/gsap@3.12.2/ScrollTrigger.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <div class="webgl-container">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-logo interactive-logo">
+      <svg class="monogram" width="30" height="30" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 90 L50 10 L90 90" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        <path d="M10 50 L90 50" stroke="var(--color-accent)" stroke-width="4" stroke-opacity="0.8"/>
+      </svg>
+      
+      <span class="first-name">
+        <span class="char">R</span><span class="char">e</span><span class="char">x</span>
+      </span>
+      <span class="last-name">
+        <span class="char">R</span><span class="char">o</span><span class="char">s</span><span class="char">h</span><span class="char">a</span><span class="char">n</span>
+      </span>
+    </div>
+    
+    <ul class="nav-links">
+      <li><a href="#discover">Philosophy</a></li>
+      <li><a href="#anatomy">Architecture</a></li>
+      <li><a href="#migration">Data</a></li>
+      <li><a href="#community">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="smooth-scroll-wrapper">
+    
+    <section class="section hero layout-left">
+      <div class="content-block">
+        <p class="eyebrow">Systems Architect & Data Strategist</p>
+        <h1 class="title">Engineering <em>Velocity</em><br />Through Precision</h1>
+        <p class="subtitle">I design high-performance digital ecosystems and data pipelines with the agility of nature's most precise aviator.</p>
+        <a href="#discover" class="btn-pill mt-4">Explore Portfolio</a>
+      </div>
+    </section>
+
+    <section id="discover" class="section layout-right">
+      <div class="content-block">
+        <p class="eyebrow">The Vision</p>
+        <h2 class="section-title">Discovering <em>Operational</em><br />Efficiency</h2>
+        <p class="subtitle">Immerse yourself in a world of scalable backend systems and seamless UX, where performance isn't a goal—it's the baseline.</p>
+      </div>
+    </section>
+
+    <section id="anatomy" class="section layout-left">
+      <div class="content-block">
+        <p class="eyebrow">Core Engineering</p>
+        <h2 class="section-title">Architecture of<br /><em>Modern Apps</em></h2>
+        <p class="subtitle">Building hyperlocal marketplaces and multi-role ecosystems. Systems designed to scale to thousands of wingbeats—or requests—per second.</p>
+      </div>
+    </section>
+
+    <section id="feeding" class="section layout-right">
+      <div class="content-block">
+        <p class="eyebrow">Intelligence</p>
+        <h2 class="section-title">Fueling <em>Actionable</em><br />Insights</h2>
+        <p class="subtitle">Transforming raw medical and retail data into high-octane visual intelligence through Power BI and advanced DAX modeling.</p>
+      </div>
+    </section>
+
+    <section id="migration" class="section layout-left">
+      <div class="content-block">
+        <p class="eyebrow">Integrations</p>
+        <h2 class="section-title">Data Flows<br /><em>Without Borders</em></h2>
+        <p class="subtitle">Orchestrating Olist e-commerce datasets through complex ETL pipelines, ensuring data integrity across every migratory hop from source to warehouse.</p>
+      </div>
+    </section>
+
+    <section id="photography" class="section layout-right">
+      <div class="content-block">
+        <p class="eyebrow">Craftsmanship</p>
+        <h2 class="section-title">Clean Code &<br /><em>Artistry</em></h2>
+        <p class="subtitle">Writing production-grade code that is as beautiful as it is functional. Prioritizing modularity, security, and long-term maintainability.</p>
+      </div>
+    </section>
+
+    <section id="conservation" class="section layout-left">
+      <div class="content-block">
+        <p class="eyebrow">Sustainability</p>
+        <h2 class="section-title">Guardians of<br /><em>The Infrastructure</em></h2>
+        <p class="subtitle">Protecting application environments through rigorous DevOps practices, ensuring the survival of critical digital pollinators.</p>
+      </div>
+    </section>
+
+    <section id="community" class="section layout-center">
+      <div class="content-block text-center">
+        <p class="eyebrow">Collaboration</p>
+        <h2 class="section-title">Join the<br /><em>Innovation</em></h2>
+        <p class="subtitle">Currently open to senior-level architectural consultations and data engineering partnerships.</p>
+        <a href="https://github.com/rexroshan002" class="btn-pill mt-4">Github: rexroshan002</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="./js/App.js"></script>
+</body>
+</html>

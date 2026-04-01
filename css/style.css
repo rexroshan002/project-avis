@@ -1,0 +1,344 @@
+/* ============================================
+   AVIS — Production CSS Architecture
+   ============================================ */
+
+/* --- 1. Design Tokens (CSS Variables) --- */
+:root {
+  /* Color Palette */
+  --color-bg: #050507;
+  --color-surface: #121216;
+  --color-text-primary: #f0ece4;
+  --color-text-muted: #8b8b99;
+  --color-accent: #D40055;
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  
+  /* Fluid Spacing & Sizing */
+  --space-section: clamp(4rem, 10vw, 10rem);
+  --space-container: clamp(1.5rem, 5vw, 4rem);
+  
+  --text-h1: clamp(3rem, 8vw, 7.5rem);
+  --text-h2: clamp(2.5rem, 5vw, 4.5rem);
+  --text-body: clamp(1rem, 1.2vw, 1.125rem);
+}
+
+/* --- 2. Modern Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Let GSAP handle smooth scrolling */
+  font-size: 16px;
+  background-color: var(--color-bg);
+}
+
+body {
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- 3. WebGL Canvas Isolation --- */
+.webgl-container {
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none; /* Lets users click UI elements beneath the canvas */
+  /* Force hardware acceleration to prevent compositing bottlenecks */
+  transform: translateZ(0); 
+  will-change: transform;
+}
+
+#webgl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+
+/* --- 4. Layout & DOM Structure --- */
+.smooth-scroll-wrapper {
+  position: relative;
+  pointer-events: none; /* Prevents accidental clicks on the wrapper */ 
+  z-index: 10; /* Sits exactly above the WebGL layer */
+  width: 100%;
+}
+
+/* Base Section Template */
+.section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--space-section) var(--space-container);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* --- Modular Layout Utilities --- */
+.content-block {
+  pointer-events: auto; /* Ensure content is interactive */
+  position: relative;
+  z-index: 2;
+}
+
+/* Push text left, 3D model goes right */
+.layout-left .content-block {
+  max-width: 40vw;
+  margin-right: auto;
+  pointer-events: auto; /* Ensure buttons remain clickable */
+}
+
+.layout-right .content-block {
+  max-width: 40vw;
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+/* Center text for Outro */
+.layout-center .content-block {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.text-center { text-align: center; }
+.mt-4 { margin-top: 2.5rem; }
+
+/* --- 5. Navigation --- */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 2rem var(--space-container);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  mix-blend-mode: difference; /* Keeps text visible over light/dark 3D areas */
+}
+
+.nav-logo {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-accent);
+}
+
+/* --- 6. Typography --- */
+.eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.title, .section-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-h1);
+  line-height: 1.05;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+  max-width: 90%;
+}
+
+.title em, .section-title em {
+  font-style: italic;
+  font-weight: 400;
+  /* Premium text-stroke effect */
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-text-primary);
+}
+
+.subtitle {
+  font-size: var(--text-body);
+  color: var(--color-text-muted);
+  max-width: 500px;
+  line-height: 1.8;
+}
+
+/* --- 7. Buttons --- */
+.btn-pill {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 1px solid rgba(212, 0, 85, 0.4);
+  border-radius: 100px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  background: linear-gradient(135deg, rgba(212,0,85,0.05), transparent);
+  backdrop-filter: blur(8px);
+  transition: all 0.4s ease;
+}
+
+.btn-pill:hover {
+  border-color: var(--color-accent);
+  background: rgba(212,0,85,0.15);
+  box-shadow: 0 0 20px rgba(212,0,85,0.2);
+}
+
+/* --- 8. Responsive Fallbacks --- */
+@media (max-width: 768px) {
+  /* On mobile, remove the 45vw limit so text takes up full width */
+  .layout-left .content-block,
+  .layout-right .content-block {
+    max-width: 100%;
+    margin: 0;
+  }
+  
+  .nav-links {
+    display: none; /* Hide standard links on mobile */
+  }
+}
+/* Enable smooth scrolling at the browser level */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The "Lazy" Content Container */
+.smooth-scroll-wrapper {
+  /* This ensures that as the bird 'lags' behind, the text also feels 
+     like it's floating in the same atmosphere */
+  will-change: transform;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Prevent the bird from looking 'stuck' to the screen */
+#webgl-canvas {
+  filter: blur(0px); /* Keeps it sharp */
+  transition: opacity 1s ease-in-out;
+}
+/* ============================================
+   Interactive Branding Logo (style.css Add-on)
+   ============================================ */
+
+.interactive-logo {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem; /* Space between Monogram and Name */
+  cursor: pointer;
+  pointer-events: auto; /* Required as nav has difference blend-mode */
+}
+
+/* 1. The SVG Monogram */
+.monogram {
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), 
+              filter 0.4s ease;
+  will-change: transform;
+}
+
+.monogram path {
+  transition: stroke-width 0.3s ease;
+}
+
+/* 2. The Split Text Container */
+.interactive-logo span {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 1.1rem;
+}
+
+/* Space between Rex and Roshan */
+.first-name {
+  margin-right: 0.8rem;
+}
+
+.last-name {
+  color: var(--color-text-muted); /* Roshan starts muted */
+}
+
+/* 3. The Individual Letters (.char) */
+.interactive-logo .char {
+  display: inline-block; /* Crucial for transform animation */
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              color 0.3s ease, 
+              text-shadow 0.3s ease;
+  will-change: transform;
+}
+
+/* --- THE HOVER INTERACTION --- */
+
+/* a) Monogram pulse and glow */
+.interactive-logo:hover .monogram {
+  transform: rotate(15deg) scale(1.1);
+  filter: drop-shadow(0 0 10px var(--color-accent));
+}
+
+.interactive-logo:hover .monogram path {
+  stroke-width: 8; /* Makes the paths thicker */
+}
+
+/* b) Letters Scatter, change color, and glow */
+.interactive-logo:hover .char {
+  color: var(--color-text-primary);
+  text-shadow: 0 0 15px var(--color-accent), 0 0 3px white;
+}
+
+/* c) Individual Character Scatter Logic (The Agility Effect) */
+/* R e x */
+.first-name .char:nth-child(1) { transform: translate(-3px, -2px); } /* R */
+.first-name .char:nth-child(2) { transform: translate(1px, 3px); }  /* e */
+.first-name .char:nth-child(3) { transform: translate(4px, -1px); }  /* x */
+
+/* R o s h a n */
+.last-name .char:nth-child(1) { transform: translate(-3px, -2px); color: var(--color-accent); } /* R */
+.last-name .char:nth-child(2) { transform: translate(1px, 3px); } /* O */
+.last-name .char:nth-child(3) { transform: translate(-3px, -2px); } /* S */
+.last-name .char:nth-child(4) { transform: translate(1px, 3px); } /* H */
+.last-name .char:nth-child(5) { transform: translate(-3px, -2px); } /* A */
+.last-name .char:nth-child(6) { transform: translate(5px, 1px); } /* N */
+
+/* RESET on mouse-leave (Implicit in the base transition rule) */
+
+/* mobile adjustment */
+@media (max-width: 768px) {
+  .interactive-logo .char {
+    /* Reduce movement on mobile to prevent clipping */
+    transform: translate(0, 0) !important;
+  }
+}
