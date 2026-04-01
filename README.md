@@ -26,8 +26,8 @@ A high-fidelity, interactive 3D portfolio demonstrating the intersection of **Sy
 - **Specialization:** Senior Software Architecture | Data Engineering
 
 ## File Tree
-`
 / (Root Directory)
+
 ├── assets/
 │   └── animated_hovering_flying_hummingbird_loop.glb
 ├── css/
@@ -38,4 +38,4 @@ A high-fidelity, interactive 3D portfolio demonstrating the intersection of **Sy
 ├── index.html
 ├── README.md
 └── .nojekyll
-`
+
